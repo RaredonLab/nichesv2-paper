@@ -1,0 +1,5 @@
+config/paths_local.R
+.Rhistory
+.RData
+__pycache__/
+.DS_Store
