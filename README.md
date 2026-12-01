@@ -4,9 +4,11 @@ Code for every figure, table and reported value in
 
 > **NICHESv2: edge-level ligand-receptor communication analysis with deterministic scoring and flexible neighborhood aggregation.** Genome Biology (Software), submitted. *(citation and DOI to be added)*
 
-The NICHESv2 package itself is at <https://github.com/RaredonLab/NICHESv2> (version 1.0.0).
+The NICHESv2 package itself is at <https://github.com/RaredonLab/NICHESv2> (version 1.0.0,
+archived at <https://doi.org/10.5281/zenodo.24727934>).
 This repository holds only the analysis scripts. Everything the paper shows is regenerated
-from one public input, the PPLR Seurat object on GEO.
+from one public input, the PPLR Seurat object deposited with the PPLR study
+(<https://doi.org/10.64898/2026.11.25.768918>).
 
 Every block was rerun on 20–21 November 2026 and checked against the files the
 submitted figures were made from. Panels were byte-identical except where a block's
@@ -16,14 +18,15 @@ README says otherwise, and every reported value was unchanged.
 
 | Input | Where | Used by |
 |---|---|---|
-| PPLR atlas: `xenium.PPLR.20260728.Robj` (Seurat object; 330,317 cells, 24 rat lung sections, Xenium) | GEO *[accession to be added]*, deposited with the PPLR study *[PPLR ref]* | everything except the Scriabin comparison |
+| PPLR atlas: `xenium.PPLR.20260728.Robj` (Seurat object; 330,317 cells, 24 rat lung sections, Xenium) | deposited with the PPLR study, Obata et al. 2026, bioRxiv: <https://doi.org/10.64898/2026.11.25.768918> | everything except the Scriabin comparison |
 | Human pancreatic islets, Fluidigm C1 subset (638 cells) of Lawlor et al. 2017 (GEO GSE86469) | R package `panc8.SeuratData` (v3.0.2) | Fig. 4D, E |
 
 ## Setup
 
 1. Install R (≥ 4.3) and NICHESv2 1.0.0, plus the R and Python packages listed in
    `environment/README.md`.
-2. Download the GEO object.
+2. Download the PPLR Seurat object, `xenium.PPLR.20260728.Robj` (see Data). The scripts
+   call it the GEO object.
 3. Tell the scripts where the object is and where to write outputs (about 31 GB, almost all
    of it the four NICHESv2 objects in `shared/`). Either set
    the environment variables `NICHESV2_PAPER_GEO` and `NICHESV2_PAPER_DATA`, or create
@@ -118,4 +121,5 @@ next to the related figure:
 
 ## License
 
-*To be decided.*
+This repository does not carry a license. For reuse of the code, contact the corresponding
+author, Micha Sam Brickman Raredon.
