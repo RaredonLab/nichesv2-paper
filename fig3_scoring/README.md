@@ -17,6 +17,9 @@ or minimum). Run `shared/` first. Then, from the repository root:
 | 5 | `supplementary/FigS2_step3_panels.R` | Fig. S2A–D | 2 min |
 | 6 | `fig3_statistics.R` | prints every value reported for Fig. 3, S1, S2 | seconds |
 
+Fig. 3E(i), (ii) and (iii) in the script names are the left, middle and right plots of
+panel E, which the manuscript calls Fig. 3E, left, middle and right.
+
 Scripts with the same order number can run in any order. Outputs go to
 `<DATA_DIR>/fig3_scoring/`: `panels/` holds the panels as placed in the figure (no
 titles or axis titles, which were added in Illustrator), and `panels_annotated/` holds

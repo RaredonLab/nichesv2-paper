@@ -59,11 +59,25 @@ ae <- as.data.table(read_parquet(file.path(SHARED, "agg_edge.parquet"),
 n <- colSums(ae[, paste0("count.", cats), with = FALSE], na.rm = TRUE); n <- n / sum(n)
 s <- colSums(ae[, paste0("score.", cats, ".sum"), with = FALSE], na.rm = TRUE); s <- s / sum(s)
 rm(ae); invisible(gc())
+## Shares expected from geometry alone: every edge of each focal cell's neighborhood in the
+## 25 um radius graph of its section (the same dbscan::frNN search NICHESv2 uses), scored or not.
+## in + out = 2k, other.autocrine = k, self.autocrine = 1, cross = 2 x neighbor pairs that are
+## themselves within 25 um, for a cell with k neighbors.
+xy <- as.data.table(read_parquet(file.path(SHARED, "cell_meta.parquet"), col_select = c("TMA", "x", "y")))
+g <- xy[, {
+  fr <- dbscan::frNN(cbind(x, y), eps = 25); k <- lengths(fr$id)
+  A <- Matrix::sparseMatrix(i = rep(seq_len(.N), k), j = unlist(fr$id), x = 1, dims = c(.N, .N))
+  list(k = k, pairs = Matrix::rowSums((A %*% A) * A) / 2)
+}, by = TMA]
+geo <- c(inout = 2 * sum(g$k), cross = 2 * sum(g$pairs), autocrine = nrow(g) + sum(g$k))
+say("Results, Fig. 5 paragraph 3", "neighbors per cell at 25 um (median)", median(g$k))
+say("Results, Fig. 5 paragraph 3", "cross-neighborhood share of all neighborhood edges (geometry)",
+    pct(geo[["cross"]] / sum(geo)))
+rm(xy, g); invisible(gc())
 say("Results, Fig. 5 paragraph 3", "cross-neighborhood share of edges / of summed score", sprintf("%s / %s", pct(n[3]), pct(s[3])))
 say("Results, Fig. 5 paragraph 3", "incoming + outgoing share of edges / of summed score",
     sprintf("%s / %s", pct(n[1] + n[2]), pct(s[1] + s[2])))
 cv <- as.data.table(read_parquet(file.path(D, "coverage.parquet")))
-say("Results, Fig. 5 paragraph 3; legend C", "LRMs whose coverage rose with cross edges", sprintf("%d of %d", sum(cv$cov_full > cv$cov_dir), nrow(cv)))
 say("Results, Fig. 5 paragraph 3", "median coverage, in+out only -> whole neighborhood",
     sprintf("%s -> %s", pct(median(cv$cov_dir)), pct(median(cv$cov_full))))
 mp <- as.data.table(read_parquet(file.path(SHARED, "agg_edge.parquet"), col_select = c("cell", "LRM", "score.total.mean")))[LRM == "Hgf|Met"]
