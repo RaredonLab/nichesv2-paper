@@ -7,8 +7,9 @@ Code for every figure, table and reported value in
 The NICHESv2 package itself is at <https://github.com/RaredonLab/NICHESv2> (version 1.0.0,
 archived at <https://doi.org/10.5281/zenodo.24727934>).
 This repository holds only the analysis scripts. Everything the paper shows is regenerated
-from one public input, the PPLR Seurat object deposited with the PPLR study
-(<https://doi.org/10.64898/2026.11.25.768918>).
+from the PPLR Seurat object of the PPLR study
+(<https://doi.org/10.64898/2026.11.25.768918>) and, for the Scriabin comparison, a public
+islet dataset (see Data). The PPLR object is not yet publicly available.
 
 Every block was rerun on 20–21 November 2026 and checked against the files the
 submitted figures were made from. Panels were byte-identical except where a block's
@@ -18,14 +19,14 @@ README says otherwise, and every reported value was unchanged.
 
 | Input | Where | Used by |
 |---|---|---|
-| PPLR atlas: `xenium.PPLR.20260728.Robj` (Seurat object; 330,317 cells, 24 rat lung sections, Xenium) | deposited with the PPLR study, Obata et al. 2026, bioRxiv: <https://doi.org/10.64898/2026.11.25.768918> | everything except the Scriabin comparison |
+| PPLR atlas: `xenium.PPLR.20260728.Robj` (Seurat object; 330,317 cells, 24 rat lung sections, Xenium) | not yet public, because the PPLR study (Obata et al. 2026, bioRxiv: <https://doi.org/10.64898/2026.11.25.768918>) has not yet been published; available from the corresponding author on reasonable request | everything except the Scriabin comparison |
 | Human pancreatic islets, Fluidigm C1 subset (638 cells) of Lawlor et al. 2017 (GEO GSE86469) | R package `panc8.SeuratData` (v3.0.2) | Fig. 4D, E |
 
 ## Setup
 
 1. Install R (≥ 4.3) and NICHESv2 1.0.0, plus the R and Python packages listed in
    `environment/README.md`.
-2. Download the PPLR Seurat object, `xenium.PPLR.20260728.Robj` (see Data). The scripts
+2. Obtain the PPLR Seurat object, `xenium.PPLR.20260728.Robj` (see Data). The scripts
    call it the GEO object.
 3. Tell the scripts where the object is and where to write outputs (about 31 GB, almost all
    of it the four NICHESv2 objects in `shared/`). Either set
